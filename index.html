@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Peter Azuogu — Author of The Plight Trilogy</title>
+<meta name="description" content="Peter Azuogu is the novelist behind The Plight Trilogy — an intergalactic medieval sci-fi fantasy series. The Plight of Midnight is available now on Amazon."/>
+<meta property="og:title" content="Peter Azuogu — The Plight Trilogy"/>
+<meta property="og:description" content="Intergalactic medieval sci-fi fantasy unlike anything before it."/>
+<meta property="og:image" content="https://images.squarespace-cdn.com/content/v1/69b300019f9ee27bb1c5404b/03161f12-52d6-4f62-9d47-a7b90d10bcfb/CoverR01-01.jpg"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:#05040A;color:#E8E4D8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+:root{
+  --gold:#C9A84C;
+  --gold-dim:rgba(201,168,76,0.1);
+  --gold-border:rgba(201,168,76,0.2);
+  --dark:#05040A;
+  --dark2:#0D0B14;
+  --border:rgba(255,255,255,0.07);
+  --muted:rgba(232,228,216,0.5);
+  --serif:'Cinzel',Georgia,serif;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes glow{0%,100%{opacity:0.4}50%{opacity:0.9}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes starfall{0%{opacity:0;transform:translateY(-20px)}50%{opacity:1}100%{opacity:0;transform:translateY(80px)}}
+
+.fade-up{opacity:0;transform:translateY(32px);transition:opacity 0.8s ease,transform 0.8s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* STARS BACKGROUND */
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;border-radius:50%;background:white;animation:glow 3s ease-in-out infinite}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 48px;height:68px;display:flex;align-items:center;justify-content:space-between;background:rgba(5,4,10,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:all 0.3s}
+nav.scrolled{border-bottom-color:var(--gold-border)}
+.nav-logo{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--gold);letter-spacing:0.05em;text-decoration:none}
+.nav-links{display:flex;gap:32px}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:0.5px;transition:color 0.2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:transparent;color:var(--gold);font-size:13px;font-weight:600;padding:9px 22px;border-radius:2px;text-decoration:none;border:1px solid var(--gold-border);transition:all 0.2s;letter-spacing:0.5px}
+.nav-cta:hover{background:var(--gold-dim);box-shadow:0 0 20px rgba(201,168,76,0.15)}
+.nav-mobile{display:none;background:none;border:1px solid var(--border);color:var(--gold);padding:7px 12px;border-radius:4px;cursor:pointer;font-size:16px}
+.mobile-menu{display:none;position:fixed;inset:0;top:68px;background:#05040A;z-index:99;padding:28px 24px;flex-direction:column;gap:0;border-top:1px solid var(--gold-border)}
+.mobile-menu a{color:rgba(232,228,216,0.75);text-decoration:none;font-size:17px;padding:18px 0;border-bottom:1px solid var(--border);display:block;font-family:var(--serif);letter-spacing:0.5px}
+.mobile-menu a:hover{color:var(--gold)}
+.mobile-menu .m-buy{display:block;margin-top:24px;background:var(--gold);color:#05040A;font-weight:700;text-align:center;padding:16px;border-radius:2px;text-decoration:none;font-family:var(--serif);letter-spacing:1px}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:110px 80px 80px;gap:80px;position:relative;z-index:1}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 60% 40%,rgba(201,168,76,0.06) 0%,transparent 60%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:200px;background:linear-gradient(to bottom,transparent,#05040A);pointer-events:none}
+.hero-text{animation:fadeUp 1s ease 0.2s both;position:relative;z-index:1}
+.hero-pre{font-family:var(--serif);font-size:11px;font-weight:400;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:block}
+.hero h1{font-family:var(--serif);font-size:clamp(36px,5vw,64px);font-weight:900;line-height:1.05;letter-spacing:0.02em;color:#F5F0E8;margin-bottom:20px}
+.hero h1 em{display:block;font-style:normal;color:var(--gold);font-size:clamp(28px,3.5vw,48px)}
+.hero-tagline{font-size:13px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:24px;border-left:2px solid var(--gold);padding-left:14px}
+.hero-desc{font-size:15px;color:var(--muted);line-height:1.9;max-width:480px;margin-bottom:36px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:40px}
+.btn-gold{background:var(--gold);color:#05040A;font-family:var(--serif);font-size:12px;font-weight:700;padding:14px 28px;border-radius:2px;text-decoration:none;letter-spacing:1.5px;text-transform:uppercase;transition:all 0.25s;display:inline-flex;align-items:center;gap:8px}
+.btn-gold:hover{background:#D4B55C;box-shadow:0 8px 32px rgba(201,168,76,0.3);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--gold);font-family:var(--serif);font-size:12px;font-weight:600;padding:13px 24px;border-radius:2px;text-decoration:none;border:1px solid var(--gold-border);letter-spacing:1.5px;text-transform:uppercase;transition:all 0.25s}
+.btn-ghost:hover{background:var(--gold-dim);transform:translateY(-2px)}
+.hero-meta{display:flex;gap:32px;flex-wrap:wrap;padding-top:32px;border-top:1px solid var(--border)}
+.hmeta{text-align:center}
+.hmeta-v{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--gold)}
+.hmeta-l{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.hero-book{animation:fadeUp 1s ease 0.5s both;position:relative;z-index:1;display:flex;justify-content:center;align-items:center}
+.book-wrap{position:relative;display:inline-block}
+.book-wrap::before{content:'';position:absolute;inset:-40px;background:radial-gradient(circle,rgba(201,168,76,0.12) 0%,transparent 65%);animation:glow 4s ease-in-out infinite;border-radius:50%}
+.book-img{width:100%;max-width:340px;border-radius:4px;box-shadow:0 40px 80px rgba(0,0,0,0.8),0 0 40px rgba(201,168,76,0.1);animation:float 6s ease-in-out infinite;position:relative;z-index:1}
+
+/* DIVIDER */
+.divider{display:flex;align-items:center;gap:20px;padding:0 80px;margin:20px 0}
+.divider-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-border),transparent)}
+.divider-gem{color:var(--gold);font-size:12px;letter-spacing:4px}
+
+/* SYNOPSIS */
+.synopsis{padding:88px 80px;position:relative;z-index:1}
+.synopsis-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.5fr;gap:72px;align-items:start}
+.syn-label{font-family:var(--serif);font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:block}
+.syn-title{font-family:var(--serif);font-size:clamp(26px,3.5vw,42px);font-weight:900;color:#F5F0E8;line-height:1.1;margin-bottom:12px}
+.syn-quote{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--gold);line-height:1.7;border-left:2px solid var(--gold-border);padding-left:20px;margin:20px 0 28px}
+.world-grid{display:flex;flex-direction:column;gap:14px}
+.world-item{background:rgba(201,168,76,0.05);border:1px solid var(--gold-border);border-radius:2px;padding:18px 20px;transition:all 0.25s}
+.world-item:hover{background:rgba(201,168,76,0.08);border-color:rgba(201,168,76,0.35)}
+.world-flag{font-size:18px;margin-bottom:8px;display:block}
+.world-name{font-family:var(--serif);font-size:14px;font-weight:700;color:var(--gold);margin-bottom:4px}
+.world-desc{font-size:12px;color:var(--muted);line-height:1.6}
+.syn-body p{font-size:15px;color:var(--muted);line-height:1.95;margin-bottom:16px}
+
+/* BUY */
+.buy-section{padding:80px;position:relative;z-index:1;background:rgba(201,168,76,0.03);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.buy-inner{max-width:1100px;margin:0 auto;text-align:center}
+.buy-title{font-family:var(--serif);font-size:clamp(24px,4vw,42px);font-weight:900;color:#F5F0E8;margin-bottom:12px}
+.buy-sub{font-size:15px;color:var(--muted);margin-bottom:40px}
+.buy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;max-width:800px;margin:0 auto}
+.buy-card{background:var(--dark2);border:1px solid var(--gold-border);border-radius:2px;padding:24px;text-align:center;text-decoration:none;transition:all 0.25s;display:flex;flex-direction:column;gap:8px}
+.buy-card:hover{background:var(--gold-dim);border-color:var(--gold);transform:translateY(-3px);box-shadow:0 12px 32px rgba(201,168,76,0.15)}
+.buy-card-flag{font-size:28px}
+.buy-card-title{font-family:var(--serif);font-size:13px;font-weight:700;color:var(--gold);letter-spacing:0.5px}
+.buy-card-sub{font-size:11px;color:var(--muted)}
+.buy-card-cta{font-family:var(--serif);font-size:11px;font-weight:700;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;margin-top:4px}
+.goodreads-btn{display:inline-flex;align-items:center;gap:10px;background:transparent;border:1px solid var(--border);color:var(--muted);font-size:13px;font-weight:500;padding:12px 24px;border-radius:2px;text-decoration:none;transition:all 0.2s;margin-top:24px}
+.goodreads-btn:hover{border-color:var(--gold-border);color:var(--gold)}
+
+/* TRILOGY */
+.trilogy{padding:88px 80px;position:relative;z-index:1}
+.trilogy-inner{max-width:1100px;margin:0 auto}
+.trilogy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.tril-card{background:var(--dark2);border:1px solid var(--border);border-radius:2px;padding:28px;transition:all 0.25s;position:relative;overflow:hidden}
+.tril-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),transparent);transform:scaleX(0);transform-origin:left;transition:transform 0.35s}
+.tril-card:hover{border-color:var(--gold-border);transform:translateY(-3px)}
+.tril-card:hover::before{transform:scaleX(1)}
+.tril-num{font-family:var(--serif);font-size:11px;letter-spacing:3px;color:var(--gold);margin-bottom:12px;display:block}
+.tril-title{font-family:var(--serif);font-size:20px;font-weight:700;color:#F5F0E8;margin-bottom:8px}
+.tril-sub{font-size:12px;color:var(--muted);line-height:1.65}
+.tril-badge{display:inline-block;margin-top:14px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 12px;border-radius:2px}
+.badge-out{background:rgba(201,168,76,0.12);color:var(--gold);border:1px solid var(--gold-border)}
+.badge-soon{background:rgba(255,255,255,0.05);color:var(--muted);border:1px solid var(--border)}
+
+/* AUTHOR */
+.author{padding:88px 80px;background:rgba(201,168,76,0.025);border-top:1px solid var(--border);position:relative;z-index:1}
+.author-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.author-img-wrap{position:relative}
+.author-img{width:100%;max-width:400px;border-radius:4px;filter:grayscale(20%);box-shadow:0 24px 60px rgba(0,0,0,0.6)}
+.author-img-wrap::before{content:'';position:absolute;inset:-20px;background:radial-gradient(circle,rgba(201,168,76,0.08) 0%,transparent 60%);border-radius:50%}
+.author-label{font-family:var(--serif);font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:block}
+.author-name{font-family:var(--serif);font-size:clamp(28px,4vw,46px);font-weight:900;color:#F5F0E8;margin-bottom:6px;line-height:1.1}
+.author-pron{font-size:13px;color:var(--muted);margin-bottom:20px;font-style:italic}
+.author-bio p{font-size:15px;color:var(--muted);line-height:1.9;margin-bottom:14px}
+
+/* NEWSLETTER */
+.newsletter{padding:80px;position:relative;z-index:1;text-align:center;border-top:1px solid var(--border)}
+.newsletter-inner{max-width:560px;margin:0 auto}
+.nl-title{font-family:var(--serif);font-size:clamp(24px,3.5vw,38px);font-weight:900;color:#F5F0E8;margin-bottom:12px}
+.nl-sub{font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:32px}
+.nl-form{display:flex;gap:10px;max-width:440px;margin:0 auto;flex-wrap:wrap}
+.nl-input{flex:1;min-width:200px;padding:13px 18px;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:2px;color:#F5F0E8;font-size:14px;outline:none;font-family:'Inter',sans-serif;transition:border-color 0.2s}
+.nl-input:focus{border-color:var(--gold-border)}
+.nl-input::placeholder{color:var(--muted)}
+.nl-btn{background:var(--gold);color:#05040A;font-family:var(--serif);font-size:12px;font-weight:700;padding:13px 24px;border-radius:2px;border:none;cursor:pointer;letter-spacing:1.5px;text-transform:uppercase;transition:all 0.2s;white-space:nowrap}
+.nl-btn:hover{background:#D4B55C}
+
+/* CONTACT */
+.contact-strip{padding:40px 80px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;position:relative;z-index:1}
+.contact-strip-inner{max-width:1100px;margin:0 auto;width:100%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+.contact-email{font-size:13px;color:var(--muted)}
+.contact-email a{color:var(--gold);text-decoration:none}
+.social-links{display:flex;gap:12px}
+.social-link{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;text-decoration:none;padding:8px 14px;border:1px solid var(--border);border-radius:2px;transition:all 0.2s}
+.social-link:hover{border-color:var(--gold-border);color:var(--gold)}
+
+/* FOOTER */
+footer{padding:32px 80px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;position:relative;z-index:1}
+.footer-logo{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--gold);letter-spacing:0.05em}
+.footer-copy{font-size:12px;color:var(--muted)}
+.footer-links{display:flex;gap:24px}
+.footer-links a{font-size:12px;color:var(--muted);text-decoration:none;transition:color 0.2s}
+.footer-links a:hover{color:var(--gold)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:0 24px}
+  .nav-links,.nav-cta{display:none}
+  .nav-mobile{display:block}
+  .hero{grid-template-columns:1fr;padding:90px 24px 60px;gap:48px;text-align:center}
+  .hero-book{order:-1}
+  .book-img{max-width:240px}
+  .hero-desc{margin:0 auto 36px}
+  .hero-btns{justify-content:center}
+  .hero-meta{justify-content:center}
+  .divider{padding:0 24px}
+  .synopsis{padding:64px 24px}
+  .synopsis-inner{grid-template-columns:1fr;gap:40px}
+  .buy-section{padding:64px 24px}
+  .trilogy{padding:64px 24px}
+  .trilogy-grid{grid-template-columns:1fr}
+  .author{padding:64px 24px}
+  .author-inner{grid-template-columns:1fr;gap:40px;text-align:center}
+  .author-img{max-width:280px;margin:0 auto;display:block}
+  .newsletter{padding:64px 24px}
+  .contact-strip{padding:32px 24px}
+  footer{padding:24px;flex-direction:column;text-align:center}
+}
+@media(max-width:540px){
+  .hero h1{font-size:34px}
+  .nl-form{flex-direction:column}
+  .nl-input,.nl-btn{width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- STARS -->
+<div class="stars" id="stars"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Peter Azuogu</a>
+  <div class="nav-links">
+    <a href="#book">The Book</a>
+    <a href="#trilogy">The Trilogy</a>
+    <a href="#author">About Peter</a>
+    <a href="#newsletter">Newsletter</a>
+  </div>
+  <a href="https://www.amazon.com/Plight-Midnight-Trilogy/dp/B0GSJNTJTV" target="_blank" class="nav-cta">Buy Now</a>
+  <button class="nav-mobile" onclick="toggleMenu()" id="menuBtn">☰</button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#book" onclick="closeMenu()">The Book</a>
+  <a href="#trilogy" onclick="closeMenu()">The Trilogy</a>
+  <a href="#author" onclick="closeMenu()">About Peter</a>
+  <a href="#newsletter" onclick="closeMenu()">Newsletter</a>
+  <a href="https://www.amazon.com/Plight-Midnight-Trilogy/dp/B0GSJNTJTV" class="m-buy" onclick="closeMenu()" target="_blank">Buy Now on Amazon →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <span class="hero-pre">The Plight Trilogy · Book One</span>
+    <h1>The Plight of<br/><em>Midnight</em></h1>
+    <p class="hero-tagline">Intergalactic · Medieval · Sci-Fi Fantasy</p>
+    <p class="hero-desc">An epic debut novel spanning three worlds — Volthun, Sandatosia, and Zaranova — as the century-long War of the Best reaches its shattering conclusion.</p>
+    <div class="hero-btns">
+      <a href="https://www.amazon.com/Plight-Midnight-Trilogy/dp/B0GSJNTJTV" target="_blank" class="btn-gold">Buy on Amazon US →</a>
+      <a href="https://www.amazon.co.uk/Plight-Midnight-Trilogy/dp/B0GSJNTJTV" target="_blank" class="btn-ghost">UK Edition</a>
+    </div>
+    <div class="hero-meta">
+      <div class="hmeta"><div class="hmeta-v">419</div><div class="hmeta-l">Pages</div></div>
+      <div class="hmeta"><div class="hmeta-v">3</div><div class="hmeta-l">Worlds</div></div>
+      <div class="hmeta"><div class="hmeta-v">Mar '26</div><div class="hmeta-l">Released</div></div>
+      <div class="hmeta"><div class="hmeta-v">Trilogy</div><div class="hmeta-l">Book One of Three</div></div>
+    </div>
+  </div>
+  <div class="hero-book">
+    <div class="book-wrap">
+      <img src="https://images.squarespace-cdn.com/content/v1/69b300019f9ee27bb1c5404b/03161f12-52d6-4f62-9d47-a7b90d10bcfb/CoverR01-01.jpg" alt="The Plight of Midnight — Cover" class="book-img"/>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider"><div class="divider-line"></div><div class="divider-gem">✦ ✦ ✦</div><div class="divider-line"></div></div>
+
+<!-- SYNOPSIS -->
+<section class="synopsis" id="book">
+  <div class="synopsis-inner">
+    <div class="fade-up">
+      <span class="syn-label">The Story</span>
+      <h2 class="syn-title">Three Worlds.<br/>One War.<br/>One Lucent.</h2>
+      <p class="syn-quote">"The very first story of its kind — evolving all aspects of the sci-fi fantasy genre whilst incorporating authentically diverse storytelling like never before."</p>
+      <div class="world-grid">
+        <div class="world-item">
+          <span class="world-flag">🏰</span>
+          <div class="world-name">Volthun</div>
+          <div class="world-desc">A medieval European sci-fi fantasy setting inspired by Great Britain — where most of the War of the Best unfolds.</div>
+        </div>
+        <div class="world-item">
+          <span class="world-flag">🌍</span>
+          <div class="world-name">Sandatosia</div>
+          <div class="world-desc">A medieval African sci-fi fantasy setting inspired by Igboland — rich with culture, language, and essential war plotlines.</div>
+        </div>
+        <div class="world-item">
+          <span class="world-flag">⛩️</span>
+          <div class="world-name">Zaranova</div>
+          <div class="world-desc">A medieval Asian sci-fi fantasy setting inspired by Japan — woven seamlessly into the fabric of the War of the Best.</div>
+        </div>
+      </div>
+    </div>
+    <div class="fade-up">
+      <div class="syn-body">
+        <p>What was the War of the Best? Why did the War of the Best begin after the Ethereal Wizard <strong style="color:#F5F0E8">Taddeum Kling</strong> passed away — the only magical human being that ever lived on earth?</p>
+        <p>In this adult fiction intergalactic medieval sci-fi fantasy novel, we follow the Black caramel-skinned <strong style="color:#F5F0E8">Lucent Yudell Eshclep</strong> — the Lucent of the Round and wielder of the Warpbringer Longswords, eight magically enchanted longswords stored into four scabbards — working in essential roles as the century-long War of the Best comes to its end.</p>
+        <p>The biggest and most important moments of how the War of the Best began and ended happen during this novel. The story can get very medieval with vivid horror elements, but can also be extraordinarily humorous in certain moments — creating an all-encompassing, rich novel for general audiences that reads in an incredibly exhilarating capacity.</p>
+        <p style="font-style:italic;color:var(--gold)">No filler. No attempt made to insult the intelligence of the audience.</p>
+        <div style="margin-top:28px">
+          <a href="https://www.goodreads.com/book/show/249624593-the-plight-of-midnight" target="_blank" class="goodreads-btn">⭐ Rate on Goodreads →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider"><div class="divider-line"></div><div class="divider-gem">✦ ✦ ✦</div><div class="divider-line"></div></div>
+
+<!-- BUY -->
+<section class="buy-section">
+  <div class="buy-inner">
+    <span class="syn-label" style="display:block;text-align:center;margin-bottom:12px">Available Now</span>
+    <h2 class="buy-title fade-up">Get Your Copy</h2>
+    <p class="buy-sub fade-up">Available in paperback and ebook across multiple platforms.</p>
+    <div class="buy-grid fade-up">
+      <a href="https://www.amazon.com/Plight-Midnight-Trilogy/dp/B0GSJNTJTV" target="_blank" class="buy-card">
+        <div class="buy-card-flag">🇺🇸</div>
+        <div class="buy-card-title">Amazon United States</div>
+        <div class="buy-card-sub">Paperback & Kindle</div>
+        <div class="buy-card-cta">Buy Now →</div>
+      </a>
+      <a href="https://www.amazon.co.uk/Plight-Midnight-Trilogy/dp/B0GSJNTJTV" target="_blank" class="buy-card">
+        <div class="buy-card-flag">🇬🇧</div>
+        <div class="buy-card-title">Amazon United Kingdom</div>
+        <div class="buy-card-sub">Paperback & Kindle</div>
+        <div class="buy-card-cta">Buy Now →</div>
+      </a>
+      <a href="https://www.goodreads.com/book/show/249624593-the-plight-of-midnight" target="_blank" class="buy-card">
+        <div class="buy-card-flag">📚</div>
+        <div class="buy-card-title">Goodreads</div>
+        <div class="buy-card-sub">Rate & Review</div>
+        <div class="buy-card-cta">Add to Shelf →</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TRILOGY -->
+<section class="trilogy" id="trilogy">
+  <div class="trilogy-inner">
+    <span class="syn-label fade-up">The Plight Trilogy</span>
+    <h2 class="fade-up" style="font-family:var(--serif);color:#F5F0E8">Three Books.<br/>One Universe.</h2>
+    <div class="trilogy-grid">
+      <div class="tril-card fade-up">
+        <span class="tril-num">Book I</span>
+        <div class="tril-title">The Plight of Midnight</div>
+        <p class="tril-sub">The conclusion to the century-long War of the Best. Follows Lucent Yudell Eshclep across Volthun, Sandatosia, and Zaranova.</p>
+        <span class="tril-badge badge-out">Out Now — March 2026</span>
+      </div>
+      <div class="tril-card fade-up">
+        <span class="tril-num">Book II</span>
+        <div class="tril-title">The Plight of Nightfall</div>
+        <p class="tril-sub">Hones in on the beginning of the Final War — the next chapter of Peter Azuogu's intergalactic medieval sci-fi fantasy universe.</p>
+        <span class="tril-badge badge-soon">Coming Soon</span>
+      </div>
+      <div class="tril-card fade-up">
+        <span class="tril-num">Book III</span>
+        <div class="tril-title">The Plight of Dawn</div>
+        <p class="tril-sub">Delves into the middle and end of the Final War — the epic conclusion to The Plight Trilogy.</p>
+        <span class="tril-badge badge-soon">Coming Soon</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTHOR -->
+<section class="author" id="author">
+  <div class="author-inner">
+    <div class="author-img-wrap fade-up">
+      <img src="https://images.squarespace-cdn.com/content/v1/69b300019f9ee27bb1c5404b/c57f8ba4-5ae5-46a3-88a4-06bee32a6b15/0Q1A6121.JPG" alt="Peter Azuogu" class="author-img"/>
+    </div>
+    <div class="fade-up">
+      <span class="author-label">About the Author</span>
+      <h2 class="author-name">Peter Azuogu</h2>
+      <p class="author-pron">(last name pronounced Uh-Zog)</p>
+      <div class="author-bio">
+        <p>Born on the 14th of July, 2000, Peter Azuogu lives in Hollywood, Los Angeles, California. He is the novelist behind <strong style="color:#F5F0E8">The Plight Trilogy</strong> — a series of intergalactic medieval sci-fi fantasy novels unlike anything that has come before.</p>
+        <p>The trilogy spans three books: <em style="color:var(--gold)">The Plight of Midnight</em> — focusing on the War of the Best; <em style="color:var(--gold)">The Plight of Nightfall</em> — honing in on the beginning of the Final War; and <em style="color:var(--gold)">The Plight of Dawn</em> — delving into the middle and conclusion of the Final War.</p>
+        <p>His debut novel weaves together British-inspired, Igbo-inspired, and Japanese-inspired cultural environments, creating authentically diverse storytelling that evolves every aspect of the sci-fi fantasy genre.</p>
+      </div>
+      <div style="margin-top:28px">
+        <a href="mailto:peteyazuogu@gmail.com" class="btn-ghost">✉ Contact Peter</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="newsletter">
+  <div class="newsletter-inner fade-up">
+    <span class="syn-label" style="display:block;text-align:center;margin-bottom:12px">Stay Updated</span>
+    <h2 class="nl-title">Join the Plight Universe</h2>
+    <p class="nl-sub">Be the first to receive news about The Plight of Nightfall, exclusive content, behind-the-scenes updates, and more from Peter Azuogu.</p>
+    <form class="nl-form" onsubmit="submitNewsletter(event)">
+      <input type="email" class="nl-input" placeholder="Your email address" required/>
+      <button type="submit" class="nl-btn">Subscribe</button>
+    </form>
+    <p style="font-size:12px;color:var(--muted);margin-top:16px">No spam. Unsubscribe at any time.</p>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider"><div class="divider-line"></div><div class="divider-gem">✦ ✦ ✦</div><div class="divider-line"></div></div>
+
+<!-- CONTACT STRIP -->
+<div class="contact-strip">
+  <div class="contact-strip-inner">
+    <div class="contact-email">Questions? <a href="mailto:peteyazuogu@gmail.com">peteyazuogu@gmail.com</a></div>
+    <div class="social-links">
+      <a href="https://www.goodreads.com/book/show/249624593-the-plight-of-midnight" target="_blank" class="social-link">📚 Goodreads</a>
+      <a href="https://www.amazon.com/Plight-Midnight-Trilogy/dp/B0GSJNTJTV" target="_blank" class="social-link">🛒 Amazon US</a>
+      <a href="https://www.amazon.co.uk/Plight-Midnight-Trilogy/dp/B0GSJNTJTV" target="_blank" class="social-link">🛒 Amazon UK</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Peter Azuogu</div>
+  <div class="footer-links">
+    <a href="#book">The Book</a>
+    <a href="#trilogy">The Trilogy</a>
+    <a href="#author">About</a>
+    <a href="#newsletter">Newsletter</a>
+  </div>
+  <div class="footer-copy">© 2026 Peter Azuogu · All Rights Reserved</div>
+</footer>
+
+<script>
+// Stars
+const starsEl=document.getElementById('stars');
+for(let i=0;i<80;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  const size=Math.random()*2+0.5;
+  s.style.cssText=`width:${size}px;height:${size}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*4}s;animation-duration:${2+Math.random()*4}s;opacity:${Math.random()*0.6+0.1}`;
+  starsEl.appendChild(s);
+}
+
+// Nav scroll
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60));
+
+// Mobile menu
+function toggleMenu(){
+  const m=document.getElementById('mobileMenu');
+  const b=document.getElementById('menuBtn');
+  const open=m.style.display==='flex';
+  m.style.display=open?'none':'flex';
+  b.textContent=open?'☰':'✕';
+}
+function closeMenu(){
+  document.getElementById('mobileMenu').style.display='none';
+  document.getElementById('menuBtn').textContent='☰';
+}
+
+// Scroll animations
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('visible'),e.target.dataset.delay||0);
+    }
+  });
+},{threshold:0.1});
+document.querySelectorAll('.fade-up').forEach((el,i)=>{
+  el.dataset.delay=(i%5)*100;
+  observer.observe(el);
+});
+
+// Newsletter
+function submitNewsletter(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('button');
+  btn.textContent='Subscribed ✓';
+  btn.style.background='#2D6A4F';
+  btn.style.color='white';
+}
+</script>
+</body>
+</html>
